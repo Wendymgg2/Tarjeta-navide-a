@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi carta navideña</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #071b35, #123e50, #071b35);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* NIEVE */
+#nieve {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.snow {
+    position: absolute;
+    top: -20px;
+    color: white;
+    animation: caer linear forwards;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh);
+    }
+}
+
+/* CONTENIDO */
+.contenido {
+    position: relative;
+    z-index: 2;
+    padding: 25px 15px 50px;
+}
+
+h1 {
+    color: #ffe9a8;
+    font-size: 30px;
+    text-shadow: 0 0 12px #ffd700;
+}
+
+.decoracion {
+    font-size: 65px;
+    margin: 15px;
+}
+
+.arbol {
+    display: inline-block;
+    font-size: 85px;
+    animation: parpadearArbol 1.2s infinite alternate;
+}
+
+@keyframes parpadearArbol {
+    from {
+        opacity: 0.45;
+        filter: brightness(0.7);
+        transform: scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        filter: brightness(1.5) drop-shadow(0 0 15px gold);
+        transform: scale(1.04);
+    }
+}
+
+.muneco {
+    font-size: 65px;
+    margin: 10px;
+}
+
+/* FORMULARIO */
+.formulario {
+    background: rgba(255,255,255,0.12);
+    border: 2px solid #e8c76a;
+    border-radius: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 430px;
+    margin: 25px auto;
+}
+
+.formulario h2 {
+    color: #ffe9a8;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    background: #b3262e;
+    color: white;
+    border: 2px solid #e8c76a;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #8d1720;
+}
+
+/* SOBRE */
+.sobre-contenedor {
+    margin: 35px auto;
+    perspective: 900px;
+}
+
+.sobre {
+    position: relative;
+    width: 230px;
+    height: 145px;
+    background: #b3262e;
+    margin: auto;
+    border: 3px solid #e8c76a;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.sobre::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 112px solid transparent;
+    border-right: 112px solid transparent;
+    border-top: 85px solid #e04b50;
+    transform-origin: top;
+    transition: transform 0.8s;
+    z-index: 3;
+}
+
+.sobre::after {
+    content: "✉";
+    position: absolute;
+    top: 45px;
+    left: 0;
+    right: 0;
+    font-size: 45px;
+    color: #ffe9a8;
+}
+
+.sobre.abierto::before {
+    transform: rotateX(180deg);
+}
+
+/* BOTÓN DE MÚSICA */
+#botonMusica {
+    display: none;
+    background: #176b55;
+    border: 2px solid #e8c76a;
+    margin: 10px auto 25px;
+}
+
+#botonMusica:hover {
+    background: #104b3c;
+}
+
+/* CARTA */
+.tarjeta {
+    display: none;
+    position: relative;
+    background: #fffdf5;
+    border: 8px solid #b3262e;
+    outline: 3px solid #d4af37;
+    outline-offset: 5px;
+    padding: 30px 22px;
+    width: 90%;
+    max-width: 520px;
+    margin: 35px auto;
+    color: #333;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+.tarjeta.visible {
+    display: block;
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MARGEN NAVIDEÑO */
+.margen {
+    border: 2px dashed #b3262e;
+    padding: 22px 15px;
+    position: relative;
+}
+
+.margen::before,
+.margen::after {
+    content: "❄ ✦ ❄ ✦ ❄";
+    display: block;
+    color: #b3262e;
+    font-size: 20px;
+    letter-spacing: 5px;
+    padding: 8px 0;
+}
+
+.tarjeta h2 {
+    color: #b3262e;
+    font-size: 27px;
+    margin: 15px 0;
+}
+
+.tarjeta p {
+    font-size: 17px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+}
+
+.firma {
+    color: #b3262e;
+    font-weight: bold;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 25px;
+    }
+
+    .tarjeta {
+        padding: 20px 12px;
+    }
+
+    .margen::before,
+    .margen::after {
+        font-size: 15px;
+        letter-spacing: 2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="nieve"></div>
+
+<div class="contenido">
+
+    <h1>🎄 Una sorpresa navideña 🎄</h1>
+
+    <div class="decoracion">
+        <span class="arbol">🎄</span>
+        <span class="muneco">☃️</span>
+    </div>
+
+    <!-- FORMULARIO -->
+    <div class="formulario" id="formulario">
+        <h2>Personaliza tu carta</h2>
+
+        <input type="text" id="para"
+        placeholder="¿Para quién es?">
+
+        <input type="text" id="de"
+        placeholder="¿De quién es?">
+
+        <textarea id="texto"
+        placeholder="Escribe tu mensaje navideño..."></textarea>
+
+        <button onclick="personalizar()">
+            Crear mi carta ❤️
+        </button>
+    </div>
+
+    <h2>Tu carta está esperando...</h2>
+    <p>Haz clic en el sobre para abrirla 🎁</p>
+
+    <!-- SOBRE -->
+    <div class="sobre-contenedor">
+        <div class="sobre" id="sobre"
+        onclick="abrirTarjeta()"></div>
+    </div>
+
+    <!-- BOTÓN DE MÚSICA -->
+    <button id="botonMusica" onclick="controlarMusica()">
+        ⏸️ Pausar música
+    </button>
+
+    <!-- CARTA -->
+    <div class="tarjeta" id="tarjeta">
+        <div class="margen">
+
+            <h2>🎄 ¡Feliz Navidad! 🎄</h2>
+
+            <p id="destinatario"></p>
+
+            <p id="mensaje">
+                Que esta Navidad esté llena de alegría,
+                amor y momentos especiales.
+            </p>
+
+            <p class="firma" id="remitente"></p>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- AUDIO NAVIDEÑO -->
+<audio id="musica" loop preload="auto">
+    <source src="content://media/external/downloads/1000115888" type="audio/mpeg">
+    Tu navegador no puede reproducir este audio.
+</audio>
+
+<script>
+
+// NIEVE
+function crearNieve() {
+    const nieve = document.getElementById("nieve");
+    const copo = document.createElement("div");
+
+    copo.className = "snow";
+    copo.innerHTML = "❄";
+    copo.style.left = Math.random() * 100 + "vw";
+    copo.style.fontSize = (10 + Math.random() * 18) + "px";
+    copo.style.opacity = Math.random();
+    copo.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    nieve.appendChild(copo);
+
+    setTimeout(() => {
+        copo.remove();
+    }, 9000);
+}
+
+setInterval(crearNieve, 150);
+
+
+// PERSONALIZAR CARTA
+function personalizar() {
+    const para = document.getElementById("para").value.trim();
+    const de = document.getElementById("de").value.trim();
+    const texto = document.getElementById("texto").value.trim();
+
+    if (para === "" || de === "" || texto === "") {
+        alert("Completa todos los espacios para crear tu carta.");
+        return;
+    }
+
+    document.getElementById("destinatario").textContent =
+        "Para: " + para;
+
+    document.getElementById("mensaje").textContent = texto;
+
+    document.getElementById("remitente").textContent =
+        "Con cariño, " + de;
+
+    alert("¡Tu carta está lista! Ahora abre el sobre.");
+}
+
+
+// ABRIR SOBRE Y REPRODUCIR MÚSICA
+let cartaAbierta = false;
+
+function abrirTarjeta() {
+    if (cartaAbierta) return;
+
+    const sobre = document.getElementById("sobre");
+    const tarjeta = document.getElementById("tarjeta");
+    const formulario = document.getElementById("formulario");
+    const musica = document.getElementById("musica");
+    const boton = document.getElementById("botonMusica");
+
+    const para = document.getElementById("para").value.trim();
+    const de = document.getElementById("de").value.trim();
+    const texto = document.getElementById("texto").value.trim();
+
+    if (para === "" || de === "" || texto === "") {
+        alert("Primero completa y crea tu carta.");
+        return;
+    }
+
+    cartaAbierta = true;
+
+    // ABRIR EL SOBRE
+    sobre.classList.add("abierto");
+
+    // INICIAR MÚSICA
+    musica.volume = 0.7;
+
+    musica.play().then(() => {
+        boton.textContent = "⏸️ Pausar música";
+    }).catch(error => {
+        console.log("No se pudo reproducir el audio:", error);
+        boton.textContent = "▶️ Reproducir música";
+    });
+
+    // MOSTRAR BOTÓN DE MÚSICA
+    boton.style.display = "inline-block";
+
+    // MOSTRAR LA CARTA
+    setTimeout(() => {
+        tarjeta.classList.add("visible");
+        formulario.style.display = "none";
+
+        tarjeta.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 800);
+}
+
+
+// PAUSAR Y REPRODUCIR MÚSICA
+function controlarMusica() {
+    const musica = document.getElementById("musica");
+    const boton = document.getElementById("botonMusica");
+
+    if (musica.paused) {
+        musica.play().then(() => {
+            boton.textContent = "⏸️ Pausar música";
+        }).catch(error => {
+            console.log("No se pudo reproducir:", error);
+        });
+    } else {
+        musica.pause();
+        boton.textContent = "▶️ Reproducir música";
+    }
+}
+
+</script>
+
+</body>
+</html>
